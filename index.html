@@ -4,10 +4,417 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The AI Powered PDF Income Blueprint™</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Resource hints -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="dns-prefetch" href="https://i.postimg.cc">
+    <link rel="dns-prefetch" href="https://selar.com">
+
+    <!-- Non-blocking Google Fonts (trimmed to used weights) -->
+    <link
+        rel="preload"
+        as="style"
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Inter:wght@400;600;700;800&family=Merriweather:wght@700;900&display=swap"
+        onload="this.onload=null;this.rel='stylesheet'"
+    >
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Inter:wght@400;600;700;800&family=Merriweather:wght@700;900&display=swap">
+    </noscript>
+
+    <!-- Self-contained, minified-style critical CSS (replaces Tailwind Play CDN) -->
+    <style>
+        /* Preflight reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            border: 0 solid #e5e7eb;
+        }
+        html {
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #ffffff;
+            color: #1f2937;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        h1, h2, h3, p, ul, li {
+            margin: 0;
+            padding: 0;
+        }
+        h1, h2, h3 {
+            font-size: inherit;
+            font-weight: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        img, svg {
+            display: block;
+            max-width: 100%;
+        }
+        img {
+            height: auto;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        strong {
+            font-weight: 700;
+        }
+        em {
+            font-style: italic;
+        }
+
+        /* Custom components (placed before utilities so utilities can override) */
+        .lazy-section {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 800px;
+        }
+        .font-handwriting {
+            font-family: 'Caveat', cursive;
+        }
+        .font-serif {
+            font-family: 'Merriweather', Georgia, serif;
+        }
+        .striped-box {
+            background: repeating-linear-gradient(
+                -45deg,
+                #2a69bf,
+                #2a69bf 4px,
+                #3275cd 4px,
+                #3275cd 8px
+            );
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        .striped-blue-box {
+            background: repeating-linear-gradient(
+                -45deg,
+                #2862b3,
+                #2862b3 3px,
+                #2e6dc2 3px,
+                #2e6dc2 6px
+            );
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-radius: 6px;
+        }
+        .highlight {
+            background: linear-gradient(180deg, transparent 55%, #ffe066 55%);
+            padding: 0 2px;
+        }
+        .underscore {
+            text-decoration: underline;
+            text-decoration-style: solid;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1.5px;
+        }
+        .rubber-stamp {
+            display: inline-block;
+            border: 3px solid #cc0000;
+            color: #cc0000;
+            font-weight: 800;
+            font-size: 1.1rem;
+            padding: 4px 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transform: rotate(-5deg);
+            opacity: 0.85;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .screen-tint {
+            background-color: #f7f9fc;
+        }
+        .screen-tint-warm {
+            background-color: #fefbf3;
+        }
+        .indented {
+            text-indent: 2em;
+        }
+        .guarantee-box {
+            border: 3px solid #cc0000;
+            background: #fffdf7;
+            position: relative;
+        }
+        .guarantee-box::before {
+            content: '✓ GUARANTEED';
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #cc0000;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 3px 16px;
+            letter-spacing: 1.5px;
+            border-radius: 3px;
+        }
+        .subhead-breadcrumb {
+            font-family: 'Merriweather', Georgia, serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #1a1a1a;
+            margin-top: 1.8rem;
+            margin-bottom: 0.6rem;
+            line-height: 1.35;
+        }
+        .blue-sig {
+            color: #1a56a8;
+            font-family: 'Caveat', cursive;
+        }
+        .cta-btn {
+            display: block;
+            width: 100%;
+            max-width: 650px;
+            background-color: #f28500;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 1.25rem 2rem;
+            border-radius: 0.25rem;
+            box-shadow: 0 5px 0 #c76d00;
+            font-size: 1.125rem;
+            line-height: 1.75rem;
+            text-align: center;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms ease;
+        }
+        .cta-btn:hover {
+            background-color: #d97700;
+        }
+        .cta-btn:active {
+            transform: translateY(5px);
+            box-shadow: none;
+        }
+
+        /* Layout & Display utilities */
+        .flex { display: flex; }
+        .grid { display: grid; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .flex-col { flex-direction: column; }
+        .items-start { align-items: flex-start; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .shrink-0 { flex-shrink: 0; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+        .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+        .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+        .space-y-7 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.75rem; }
+        .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+        .space-x-4 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; }
+
+        /* Sizing */
+        .w-full { width: 100%; }
+        .w-5 { width: 1.25rem; }
+        .h-5 { height: 1.25rem; }
+        .w-6 { width: 1.5rem; }
+        .h-6 { height: 1.5rem; }
+        .w-10 { width: 2.5rem; }
+        .h-10 { height: 2.5rem; }
+        .w-64 { width: 16rem; }
+        .h-64 { height: 16rem; }
+        .max-w-full { max-width: 100%; }
+        .max-w-\[600px\] { max-width: 600px; }
+        .max-w-\[650px\] { max-width: 650px; }
+        .max-w-\[800px\] { max-width: 800px; }
+        .max-w-\[850px\] { max-width: 850px; }
+        .max-w-\[900px\] { max-width: 900px; }
+        .object-cover { object-fit: cover; }
+
+        /* Spacing */
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+        .my-5 { margin-top: 1.25rem; margin-bottom: 1.25rem; }
+        .my-6 { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+        .my-8 { margin-top: 2rem; margin-bottom: 2rem; }
+        .my-10 { margin-top: 2.5rem; margin-bottom: 2.5rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-5 { margin-top: 1.25rem; }
+        .mt-6 { margin-top: 1.5rem; }
+        .mt-8 { margin-top: 2rem; }
+        .mt-10 { margin-top: 2.5rem; }
+        .mt-14 { margin-top: 3.5rem; }
+        .mt-\[13px\] { margin-top: 13px; }
+        .mb-0 { margin-bottom: 0; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-10 { margin-bottom: 2.5rem; }
+        .mb-12 { margin-bottom: 3rem; }
+        .mr-3 { margin-right: 0.75rem; }
+        .mr-4 { margin-right: 1rem; }
+        .p-6 { padding: 1.5rem; }
+        .p-8 { padding: 2rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .px-8 { padding-left: 2rem; padding-right: 2rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+        .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+        .py-\[10px\] { padding-top: 10px; padding-bottom: 10px; }
+        .pt-6 { padding-top: 1.5rem; }
+        .pb-7 { padding-bottom: 1.75rem; }
+        .pl-4 { padding-left: 1rem; }
+        .pl-5 { padding-left: 1.25rem; }
+        .pr-2 { padding-right: 0.5rem; }
+        .pr-4 { padding-right: 1rem; }
+
+        /* Borders & Effects */
+        .border { border-width: 1px; }
+        .border-2 { border-width: 2px; }
+        .border-t { border-top-width: 1px; }
+        .border-t-2 { border-top-width: 2px; }
+        .border-l-4 { border-left-width: 4px; }
+        .border-dashed { border-style: dashed; }
+        .border-gray-200 { border-color: #e5e7eb; }
+        .border-gray-300 { border-color: #d1d5db; }
+        .border-gray-400 { border-color: #9ca3af; }
+        .border-green-600 { border-color: #16a34a; }
+        .border-\[\#1f5da0\] { border-color: #1f5da0; }
+        .border-\[\#313840\] { border-color: #313840; }
+        .border-\[\#cc0000\] { border-color: #cc0000; }
+        .border-\[\#d19e66\] { border-color: #d19e66; }
+        .rounded { border-radius: 0.25rem; }
+        .rounded-r { border-top-right-radius: 0.25rem; border-bottom-right-radius: 0.25rem; }
+        .rounded-full { border-radius: 9999px; }
+        .shadow-lg {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Backgrounds */
+        .bg-white { background-color: #ffffff; }
+        .bg-gray-50 { background-color: #f9fafb; }
+        .bg-gray-100 { background-color: #f3f4f6; }
+        .bg-\[\#0b52a0\] { background-color: #0b52a0; }
+        .bg-\[\#1f5da0\] { background-color: #1f5da0; }
+        .bg-\[\#313131\] { background-color: #313131; }
+        .bg-\[\#eb7d21\] { background-color: #eb7d21; }
+        .bg-\[\#f0f6ff\] { background-color: #f0f6ff; }
+        .bg-\[\#f0fdf4\] { background-color: #f0fdf4; }
+        .bg-\[\#fafafa\] { background-color: #fafafa; }
+        .bg-\[\#fefbf3\] { background-color: #fefbf3; }
+        .bg-\[\#fff5f5\] { background-color: #fff5f5; }
+
+        /* Typography & Colors */
+        .text-center { text-align: center; }
+        .text-white { color: #ffffff; }
+        .text-black { color: #000000; }
+        .text-gray-300 { color: #d1d5db; }
+        .text-gray-400 { color: #9ca3af; }
+        .text-gray-600 { color: #4b5563; }
+        .text-gray-700 { color: #374151; }
+        .text-gray-800 { color: #1f2937; }
+        .text-gray-900 { color: #111827; }
+        .text-blue-400 { color: #60a5fa; }
+        .text-green-700 { color: #15803d; }
+        .text-\[\#111111\] { color: #111111; }
+        .text-\[\#1a1a1a\] { color: #1a1a1a; }
+        .text-\[\#1f5da0\] { color: #1f5da0; }
+        .text-\[\#333333\] { color: #333333; }
+        .text-\[\#F37F1B\] { color: #F37F1B; }
+        .text-\[\#cc0000\] { color: #cc0000; }
+        .text-\[\#eb7d21\] { color: #eb7d21; }
+        .text-\[\#f28500\] { color: #f28500; }
+
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .text-\[15px\] { font-size: 15px; }
+        .text-\[22px\] { font-size: 22px; }
+        .text-\[1\.05rem\] { font-size: 1.05rem; }
+        .text-\[1\.2rem\] { font-size: 1.2rem; }
+        .text-\[1\.3rem\] { font-size: 1.3rem; }
+        .text-\[1\.4rem\] { font-size: 1.4rem; }
+        .text-\[2\.5rem\] { font-size: 2.5rem; }
+
+        .font-normal { font-weight: 400; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .uppercase { text-transform: uppercase; }
+        .underline { text-decoration-line: underline; }
+        .line-through { text-decoration-line: line-through; }
+        .decoration-\[\#333333\] { text-decoration-color: #333333; }
+        .decoration-\[1px\] { text-decoration-thickness: 1px; }
+        .underline-offset-\[3px\] { text-underline-offset: 3px; }
+        .select-none { -webkit-user-select: none; user-select: none; }
+
+        .leading-tight { line-height: 1.25; }
+        .leading-snug { line-height: 1.375; }
+        .leading-\[1\.2\] { line-height: 1.2; }
+        .leading-\[1\.21\] { line-height: 1.21; }
+        .leading-\[1\.3\] { line-height: 1.3; }
+        .leading-\[1\.65\] { line-height: 1.65; }
+        .leading-\[1\.8\] { line-height: 1.8; }
+
+        .tracking-tight { letter-spacing: -0.025em; }
+        .tracking-wide { letter-spacing: 0.025em; }
+        .tracking-\[-0\.005em\] { letter-spacing: -0.005em; }
+        .tracking-\[-0\.01em\] { letter-spacing: -0.01em; }
+        .tracking-\[-0\.02em\] { letter-spacing: -0.02em; }
+
+        /* Transforms */
+        .translate-y-\[3px\] { transform: translateY(3px); }
+        .translate-y-\[5px\] { transform: translateY(5px); }
+        .-rotate-12 { transform: rotate(-12deg); }
+        .rotate-12 { transform: rotate(12deg); }
+
+        /* Responsive breakpoints (matching Tailwind sm & md) */
+        @media (min-width: 640px) {
+            .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .sm\:mt-\[21px\] { margin-top: 21px; }
+            .sm\:mt-\[27px\] { margin-top: 27px; }
+            .sm\:text-\[16\.5px\] { font-size: 16.5px; }
+            .sm\:text-\[17\.5px\] { font-size: 17.5px; }
+            .sm\:text-\[19px\] { font-size: 19px; }
+            .sm\:text-\[30px\] { font-size: 30px; }
+        }
+
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:p-8 { padding: 2rem; }
+            .md\:p-10 { padding: 2.5rem; }
+            .md\:px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
+            .md\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+            .md\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+            .md\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+            .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+            .md\:text-\[1\.4rem\] { font-size: 1.4rem; }
+            .md\:text-\[1\.5rem\] { font-size: 1.5rem; }
+            .md\:text-\[1\.6rem\] { font-size: 1.6rem; }
+            .md\:text-\[1\.7rem\] { font-size: 1.7rem; }
+            .md\:text-\[2\.2rem\] { font-size: 2.2rem; }
+            .md\:text-\[3\.5rem\] { font-size: 3.5rem; }
+            .cta-btn {
+                padding-left: 3rem;
+                padding-right: 3rem;
+                font-size: 1.25rem;
+                line-height: 1.75rem;
+            }
+        }
+    </style>
 
     <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -34,208 +441,11 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #ffffff;
-        }
-
-        .font-handwriting {
-            font-family: 'Caveat', cursive;
-        }
-
-        .font-serif {
-            font-family: 'Merriweather', serif;
-        }
-
-        .bg-blueprint {
-            background-color: #2764b8;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-            background-size: 20px 20px;
-        }
-
-        .striped-box {
-            background: repeating-linear-gradient(
-                -45deg,
-                #2a69bf,
-                #2a69bf 4px,
-                #3275cd 4px,
-                #3275cd 8px
-            );
-            border-top: 1px solid rgba(255, 255, 255, 0.4);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
-        }
-
-        .torn-edge {
-            width: 100%;
-            height: 25px;
-            background-image: url("data:image/svg+xml,%3Csvg preserveAspectRatio='none' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,20 L0,10 L1,15 L3,8 L4,13 L6,5 L8,18 L9,10 L11,14 L13,3 L15,17 L17,9 L19,15 L21,6 L23,12 L25,4 L27,16 L29,7 L31,18 L33,11 L35,15 L37,5 L39,14 L41,8 L43,16 L45,2 L47,13 L49,7 L51,17 L53,9 L55,15 L57,6 L59,13 L61,4 L63,18 L65,10 L67,16 L69,5 L71,14 L73,8 L75,15 L77,6 L79,16 L81,7 L83,18 L85,11 L87,14 L89,5 L91,15 L93,8 L95,17 L97,6 L99,14 L100,10 L100,20 Z' fill='%23ffffff'/%3E%3C/svg%3E");
-            background-repeat: repeat-x;
-            background-size: 150px 100%;
-            position: absolute;
-            bottom: -1px;
-            left: 0;
-            z-index: 10;
-        }
-
-        .striped-blue-box {
-            background: repeating-linear-gradient(
-                -45deg,
-                #2862b3,
-                #2862b3 3px,
-                #2e6dc2 3px,
-                #2e6dc2 6px
-            );
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            border-radius: 6px;
-        }
-
-        /* Drop Cap */
-        .drop-cap::first-letter {
-            float: left;
-            font-family: 'Merriweather', serif;
-            font-size: 3.8em;
-            line-height: 0.75;
-            padding-right: 0.1em;
-            padding-top: 0.05em;
-            font-weight: 900;
-            color: #1f5da0;
-        }
-
-        /* Yellow Highlight */
-        .highlight {
-            background: linear-gradient(180deg, transparent 55%, #ffe066 55%);
-            padding: 0 2px;
-        }
-
-        /* Continuous Underscore */
-        .underscore {
-            text-decoration: underline;
-            text-decoration-style: solid;
-            text-underline-offset: 3px;
-            text-decoration-thickness: 1.5px;
-        }
-
-        /* Handwritten Margin Note */
-        .margin-note {
-            font-family: 'Caveat', cursive;
-            color: #cc0000;
-            font-size: 1.15rem;
-            transform: rotate(-3deg);
-            position: relative;
-            display: inline-block;
-        }
-        .margin-note::before {
-            content: '';
-            position: absolute;
-            left: -18px;
-            top: 50%;
-            width: 14px;
-            height: 2px;
-            background: #cc0000;
-            transform: rotate(-30deg);
-        }
-
-        /* Rubber Stamp */
-        .rubber-stamp {
-            display: inline-block;
-            border: 3px solid #cc0000;
-            color: #cc0000;
-            font-weight: 900;
-            font-size: 1.1rem;
-            padding: 4px 14px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            transform: rotate(-5deg);
-            opacity: 0.85;
-            font-family: 'Inter', sans-serif;
-        }
-
-        /* Red Arrow Doodle */
-        .doodle-arrow {
-            color: #cc0000;
-            font-size: 1.4rem;
-            font-weight: 900;
-            line-height: 1;
-        }
-
-        /* Screen Tint */
-        .screen-tint {
-            background-color: #f7f9fc;
-        }
-        .screen-tint-warm {
-            background-color: #fefbf3;
-        }
-
-        /* Indented paragraph */
-        .indented {
-            text-indent: 2em;
-        }
-
-        /* Image caption */
-        .img-caption {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.85rem;
-            color: #666;
-            font-style: italic;
-            text-align: center;
-            margin-top: 0.5rem;
-            line-height: 1.4;
-        }
-
-        /* Guarantee border */
-        .guarantee-box {
-            border: 3px solid #cc0000;
-            background: #fffdf7;
-            position: relative;
-        }
-        .guarantee-box::before {
-            content: '✓ GUARANTEED';
-            position: absolute;
-            top: -14px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #cc0000;
-            color: white;
-            font-weight: 800;
-            font-size: 0.8rem;
-            padding: 3px 16px;
-            letter-spacing: 1.5px;
-            border-radius: 3px;
-        }
-
-        /* Subhead breadcrumb style */
-        .subhead-breadcrumb {
-            font-family: 'Merriweather', serif;
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: #1a1a1a;
-            margin-top: 1.8rem;
-            margin-bottom: 0.6rem;
-            line-height: 1.35;
-        }
-
-        /* Red circle annotation */
-        .red-circle {
-            border: 3px solid #cc0000;
-            border-radius: 50%;
-            display: inline-block;
-            padding: 2px 10px;
-        }
-
-        /* Signature in blue */
-        .blue-sig {
-            color: #1a56a8;
-            font-family: 'Caveat', cursive;
-        }
-    </style>
 </head>
-<body class="antialiased text-gray-800">
+<body class="text-gray-800">
 
-    <!-- Main Container -->
-    <div class="box-border w-full max-w-[900px] mx-auto bg-white pt-6 pb-7 px-4 sm:px-6 md:px-10 text-center select-none">
+    <!-- Main Container / Hero -->
+    <header class="w-full max-w-[900px] mx-auto bg-white pt-6 pb-7 px-4 sm:px-6 md:px-10 text-center select-none">
 
         <!-- Top Text -->
         <p class="text-[#111111] text-base sm:text-[17.5px] font-semibold tracking-[-0.01em] leading-[1.3]">
@@ -256,15 +466,12 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
             </p>
         </div>
 
-       
-        
-        <!-- Bottom Headline -->
-        <!-- Bottom Headline -->
+        <!-- Bottom Headline (LCP Element) -->
         <h1 class="mt-[13px] text-[#1a1a1a] text-[22px] sm:text-[30px] font-bold leading-[1.21] tracking-[-0.02em]">
-            How to make ₦3.5 million every 30 days selling AI generated PDF and finally become the one your family is proud to count on 
+            How to make ₦3.5 million every 30 days selling AI generated PDF and finally become the one your family is proud to count on
         </h1>
 
-    </div>
+    </header>
 
     <!-- INTRO & ORIGIN STORY SECTION -->
     <div class="bg-white px-5 py-16 flex justify-center">
@@ -293,8 +500,8 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
             <p class="indented">Then she said the words that still ring in my ears:</p>
 
             <div class="border-2 border-[#1f5da0] bg-[#f0f6ff] py-5 px-8 text-center my-6 rounded">
-                <p class="text-[1.2rem] md:text-[1.4rem] font-bold text-[#1f5da0] font-serif italic">
-                    "My son... maybe you should drop out from school ."
+                <p class="text-[1.2rem] md:text-[1.4rem] font-bold text-[#1f5da0] font-serif">
+                    <em>"My son... maybe you should drop out from school ."</em>
                 </p>
             </div>
 
@@ -306,8 +513,8 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
 
             <p class="indented">But inside my head, one thought kept turning...</p>
 
-            <div class="bg-gray-100 border-l-4 border-gray-400 pl-5 pr-4 py-4 italic text-gray-700 my-6 rounded-r">
-                "So this is how my own story will end?"
+            <div class="bg-gray-100 border-l-4 border-gray-400 pl-5 pr-4 py-4 text-gray-700 my-6 rounded-r">
+                <em>"So this is how my own story will end?"</em>
             </div>
 
             <p class="indented font-bold">That night, I made a vow.</p>
@@ -352,7 +559,7 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
 
             <div class="flex justify-center my-8">
                 <div>
-                    <img src="https://i.postimg.cc/JhWLSrsy/payouts-1.png" alt="Payouts screenshot showing ₦910,041 in one day" class="max-w-full rounded shadow-lg border border-gray-200">
+                    <img src="https://i.postimg.cc/JhWLSrsy/payouts-1.png" alt="Payouts screenshot showing ₦910,041 in one day" loading="lazy" decoding="async" class="max-w-full rounded shadow-lg border border-gray-200">
                 </div>
             </div>
 
@@ -360,19 +567,17 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
 
             <p class="indented">I travelled to places I used to only see on TV.</p>
 
-
             <div class="flex justify-center my-8">
                 <div>
-                    <img src="https://i.postimg.cc/tT2DhwDx/image2-(1).jpg" alt="Daniel Umeh travel photo 2" class="max-w-full rounded shadow-lg border border-gray-200">
+                    <img src="https://i.postimg.cc/tT2DhwDx/image2-(1).jpg" alt="Daniel Umeh travel photo 2" loading="lazy" decoding="async" class="max-w-full rounded shadow-lg border border-gray-200">
                 </div>
             </div>
 
-
             <div class="flex justify-center my-8">
                 <div>
-                    <img src="https://i.postimg.cc/vB3XWkX9/image2-(2).jpg" alt="Daniel Umeh travel photo 2" class="max-w-full rounded shadow-lg border border-gray-200">
+                    <img src="https://i.postimg.cc/vB3XWkX9/image2-(2).jpg" alt="Daniel Umeh travel photo 2" loading="lazy" decoding="async" class="max-w-full rounded shadow-lg border border-gray-200">
                 </div>
-            </div>  
+            </div>
 
             <p class="indented">Now I send my mother money before she asks.</p>
 
@@ -380,7 +585,7 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
 
             <div class="flex justify-center my-8">
                 <div>
-                    <img src="https://i.postimg.cc/yNzH21Dk/4.webp" alt="MacBook Pro" class="max-w-full rounded shadow-lg border border-gray-200">
+                    <img src="https://i.postimg.cc/yNzH21Dk/4.webp" alt="MacBook Pro" loading="lazy" decoding="async" class="max-w-full rounded shadow-lg border border-gray-200">
                 </div>
             </div>
 
@@ -395,83 +600,84 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
         </div>
     </div>
 
-    <!-- STUDENT PROOF SECTION -->
-    <section class="font-sans text-gray-800 antialiased w-full flex flex-col items-center">
-        <div class="bg-[#fafafa] w-full flex justify-center py-12 px-5">
+    <!-- STUDENT PROOF, IMAGINE THIS, URGENCY & BIO -->
+    <div class="text-gray-800 w-full flex flex-col items-center">
+        <!-- STUDENT PROOF SECTION -->
+        <section class="lazy-section bg-[#fafafa] w-full flex justify-center py-12 px-5">
             <div class="max-w-[800px] w-full text-[1.05rem] leading-[1.8] space-y-7">
 
                 <p class="indented">I have also helped ordinary Nigerians students, corpers, traders, job seekers use this same system to earn their own money.</p>
 
                 <ul class="space-y-6">
                     <li class="flex items-start">
-                        <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0 translate-y-[5px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                        <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0 translate-y-[5px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
                         <span>One of them is <strong>Zainab Okafor</strong>, who went from borrowing data money every week... to making her first <strong>₦3.2 million naira</strong> in her first month selling one small PDF.</span>
                     </li>
                 </ul>
 
                 <div class="flex justify-center my-8">
                     <div>
-                        <img src="https://i.postimg.cc/BvtVhRgP/Screenshot-20261227-083634.png" alt="Zainab Okafor earnings screenshot" class="max-w-full rounded shadow-lg border border-gray-200">
+                        <img src="https://i.postimg.cc/BvtVhRgP/Screenshot-20261227-083634.png" alt="Zainab Okafor earnings screenshot" loading="lazy" decoding="async" class="max-w-full rounded shadow-lg border border-gray-200">
                     </div>
                 </div>
 
                 <ul class="space-y-6">
                     <li class="flex items-start">
-                        <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0 translate-y-[5px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                        <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0 translate-y-[5px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
                         <span>This is <strong>Emeka Nwosu</strong>, a corper who made <strong>₦965,000</strong> in his first 21 days... using only his phone, from his PPA.</span>
                     </li>
                 </ul>
 
                 <div class="flex justify-center my-8">
                     <div>
-                        <img src="https://i.postimg.cc/8Cs0yxHr/Screenshot-20261227-083936.png" alt="Emeka Nwosu earnings screenshot" class="max-w-full rounded shadow-lg border border-gray-200">
+                        <img src="https://i.postimg.cc/8Cs0yxHr/Screenshot-20261227-083936.png" alt="Emeka Nwosu earnings screenshot" loading="lazy" decoding="async" class="max-w-full rounded shadow-lg border border-gray-200">
                     </div>
                 </div>
 
                 <ul class="space-y-6">
                     <li class="flex items-start">
-                        <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0 translate-y-[5px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                        <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0 translate-y-[5px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
                         <span><strong>Ifeanyi Eze</strong> started just last month... and already has over <strong>400 sales</strong> in the bag.</span>
                     </li>
                 </ul>
 
                 <div class="flex justify-center my-8">
                     <div>
-                        <img src="https://i.postimg.cc/bvdB64TD/Screenshot-20261227-084243.png" alt="Ifeanyi Eze sales screenshot" class="max-w-full rounded shadow-lg border border-gray-200">
+                        <img src="https://i.postimg.cc/bvdB64TD/Screenshot-20261227-084243.png" alt="Ifeanyi Eze sales screenshot" loading="lazy" decoding="async" class="max-w-full rounded shadow-lg border border-gray-200">
                     </div>
                 </div>
 
                 <p class="indented">Here is what <strong>Chioma Udeh</strong> has to say:</p>
 
-                <div class="bg-gray-100 border-l-4 border-gray-400 pl-5 pr-4 py-4 italic text-gray-700 my-6 rounded-r">
-                    "I joined in october. I followed the 4 steps exactly. My first PDF sold 11 copies in 5 days. If you are tired of guessing, this is the clearest thing I have ever followed."
+                <div class="bg-gray-100 border-l-4 border-gray-400 pl-5 pr-4 py-4 text-gray-700 my-6 rounded-r">
+                    <em>"I joined in october. I followed the 4 steps exactly. My first PDF sold 11 copies in 5 days. If you are tired of guessing, this is the clearest thing I have ever followed."</em>
                 </div>
 
                 <div class="flex justify-center my-8">
                     <div>
-                        <img src="https://i.postimg.cc/vZnyPgZH/jlkdwfn-6.jpg" alt="Chioma Udeh" class="max-w-full rounded shadow-lg border border-gray-200">
+                        <img src="https://i.postimg.cc/vZnyPgZH/jlkdwfn-6.jpg" alt="Chioma Udeh" loading="lazy" decoding="async" class="max-w-full rounded shadow-lg border border-gray-200">
                     </div>
                 </div>
 
                 <p class="indented">And here is <strong>Princess Ajayi</strong>, a 23-year-old student who went from hiding his account balance... to sending his mother money before she even asks:</p>
 
-                <div class="bg-gray-100 border-l-4 border-gray-400 pl-5 pr-4 py-4 italic text-gray-700 my-6 rounded-r">
-                    "The day my mum called to ask if I needed money... and I sent HER ₦30,000 instead... she cried on the phone. That was the day everything changed for me."
+                <div class="bg-gray-100 border-l-4 border-gray-400 pl-5 pr-4 py-4 text-gray-700 my-6 rounded-r">
+                    <em>"The day my mum called to ask if I needed money... and I sent HER ₦30,000 instead... she cried on the phone. That was the day everything changed for me."</em>
                 </div>
 
                 <div class="flex justify-center my-8">
                     <div>
-                        <img src="https://i.postimg.cc/T3bxkL3P/jlkdwfn-9.jpg" alt="Princess Ajayi" class="max-w-full rounded shadow-lg border border-gray-200">
+                        <img src="https://i.postimg.cc/T3bxkL3P/jlkdwfn-9.jpg" alt="Princess Ajayi" loading="lazy" decoding="async" class="max-w-full rounded shadow-lg border border-gray-200">
                     </div>
                 </div>
 
                 <p class="indented">And many more I won't paste here... to avoid wasting your time.</p>
 
             </div>
-        </div>
+        </section>
 
         <!-- IMAGINE THIS SECTION -->
-        <div class="screen-tint-warm w-full flex justify-center py-12 px-5">
+        <section class="lazy-section screen-tint-warm w-full flex justify-center py-12 px-5">
             <div class="max-w-[800px] w-full text-[1.05rem] leading-[1.8] space-y-6">
 
                 <h2 class="text-3xl md:text-[2.2rem] font-extrabold text-black text-center mt-14 mb-8 tracking-tight">
@@ -513,10 +719,10 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
                 <p class="indented">That is what happens the day you stop chasing "secrets"... and start selling one small solution to one burning pain.</p>
 
             </div>
-        </div>
+        </section>
 
         <!-- URGENCY SECTION -->
-        <div class="bg-[#313131] w-full flex justify-center py-16 px-5 mt-4">
+        <section class="lazy-section bg-[#313131] w-full flex justify-center py-16 px-5 mt-4">
             <div class="max-w-[800px] w-full space-y-8 text-gray-300 text-[1.05rem] leading-[1.8]">
 
                 <h2 class="text-white text-2xl md:text-[1.7rem] font-bold text-center leading-snug">
@@ -571,10 +777,10 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
                 </div>
 
             </div>
-        </div>
+        </section>
 
         <!-- DANIEL UMEH'S INTRO SECTION -->
-        <div class="max-w-[800px] w-full px-5 py-12 text-[1.05rem] leading-[1.8] space-y-6">
+        <section class="lazy-section max-w-[800px] w-full px-5 py-12 text-[1.05rem] leading-[1.8] space-y-6">
 
             <p class="indented">Before I show you exactly how to start... let me quickly introduce myself.</p>
 
@@ -582,13 +788,11 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
                 <p class="font-handwriting text-3xl md:text-4xl text-black leading-tight">My name is Daniel Umeh.</p>
             </div>
 
-             
-
             <div class="flex justify-center my-8">
-                    <div>
-                        <img src="https://i.postimg.cc/k5dmLJ2M/Gemini-Generated-Image-d35abc77d51736bf.jpg" alt="Daniel Umeh" class="w-64 h-64  rounded-full object-cover border-2 border-gray-300">
-                    </div>
+                <div>
+                    <img src="https://i.postimg.cc/k5dmLJ2M/Gemini-Generated-Image-d35abc77d51736bf.jpg" alt="Daniel Umeh" width="256" height="256" loading="lazy" decoding="async" class="w-64 h-64 rounded-full object-cover border-2 border-gray-300">
                 </div>
+            </div>
 
             <p class="indented">You may have heard of me in the online income space. If you haven't... that's okay.</p>
 
@@ -604,11 +808,11 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
 
             <p class="indented font-bold text-black text-lg">Then this was made for you.</p>
 
-        </div>
-    </section>
+        </section>
+    </div>
 
     <!-- HOW IT WORKS SECTION -->
-    <section class="font-sans text-gray-800 antialiased w-full flex flex-col items-center screen-tint py-12 px-5">
+    <section class="lazy-section text-gray-800 w-full flex flex-col items-center screen-tint py-12 px-5">
         <div class="max-w-[800px] w-full text-[1.05rem] leading-[1.8] space-y-6">
 
             <h2 class="text-3xl md:text-[2.2rem] font-extrabold text-black text-center mt-14 mb-8 tracking-tight">
@@ -627,7 +831,7 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
 
             <div class="subhead-breadcrumb text-center text-2xl">Here's how simple this actually is.</div>
 
-            <div class="border-[2px] border-dashed border-[#d19e66] p-6 md:p-8 space-y-8 my-8 bg-white rounded">
+            <div class="border-2 border-dashed border-[#d19e66] p-6 md:p-8 space-y-8 my-8 bg-white rounded">
                 <div class="flex items-start gap-4">
                     <div class="bg-[#1f5da0] text-white font-extrabold text-lg w-10 h-10 rounded-full flex items-center justify-center shrink-0 mt-1">1</div>
                     <div>
@@ -685,7 +889,7 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
     </section>
 
     <!-- THE PRODUCT SECTION -->
-    <section class="font-sans text-gray-800 antialiased w-full flex flex-col items-center bg-white py-12 px-5">
+    <section class="lazy-section text-gray-800 w-full flex flex-col items-center bg-white py-12 px-5">
         <div class="max-w-[800px] w-full text-[1.05rem] leading-[1.8] space-y-6">
 
             <p class="indented">By now, you understand that your struggle was <strong>never your fault</strong>.</p>
@@ -698,23 +902,23 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
 
             <p class="indented">I packaged everything into a simple-to-use playbook.</p>
 
-            <div class="text-[#F37F1B] font-bold items-center justify-center text-center font-main text-2xl md:text-3xl mb-1 py-4">
+            <div class="text-[#F37F1B] font-bold text-center text-2xl md:text-3xl mb-1 py-4">
                 It's called:
             </div>
 
             <div class="flex gap-6 mb-2 items-center justify-center">
-                <svg width="24" height="40" viewBox="0 0 24 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="transform -rotate-12"><path d="M12 2L12 35M12 35L4 25M12 35L20 25" stroke="#F87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <svg width="24" height="40" viewBox="0 0 24 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="mt-2"><path d="M12 2L12 35M12 35L4 25M12 35L20 25" stroke="#F87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <svg width="24" height="40" viewBox="0 0 24 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="transform rotate-12"><path d="M12 2L12 35M12 35L4 25M12 35L20 25" stroke="#F87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg width="24" height="40" viewBox="0 0 24 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="-rotate-12" aria-hidden="true"><path d="M12 2L12 35M12 35L4 25M12 35L20 25" stroke="#F87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg width="24" height="40" viewBox="0 0 24 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="mt-2" aria-hidden="true"><path d="M12 2L12 35M12 35L4 25M12 35L20 25" stroke="#F87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg width="24" height="40" viewBox="0 0 24 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="rotate-12" aria-hidden="true"><path d="M12 2L12 35M12 35L4 25M12 35L20 25" stroke="#F87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
 
-            <h1 class="text-blue-400 font-extrabold text-3xl md:text-4xl mb-6 tracking-tight text-center">
+            <h2 class="text-blue-400 font-extrabold text-3xl md:text-4xl mb-6 tracking-tight text-center">
                 The AI Powered PDF Income Blueprint™
-            </h1>
+            </h2>
 
             <div class="flex justify-center my-8">
                 <div>
-                    <img src="https://i.postimg.cc/wvwYtD0X/Gemini-Generated-Image-fc898baa06b4b93b.jpg" alt="The AI Powered PDF Income Blueprint" class="max-w-full rounded shadow-lg border border-gray-200">
+                    <img src="https://i.postimg.cc/wvwYtD0X/Gemini-Generated-Image-fc898baa06b4b93b.jpg" alt="The AI Powered PDF Income Blueprint" loading="lazy" decoding="async" class="max-w-full rounded shadow-lg border border-gray-200">
                 </div>
             </div>
 
@@ -742,10 +946,10 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
     </section>
 
     <!-- WHAT YOU GET & BONUSES SECTION -->
-    <section class="font-sans text-gray-800 antialiased w-full flex flex-col items-center bg-white py-12 px-5">
+    <section class="lazy-section text-gray-800 w-full flex flex-col items-center bg-white py-12 px-5">
         <div class="max-w-[850px] w-full">
 
-            <div class="border-[2px] border-[#313840] mb-12 bg-white shadow-lg">
+            <div class="border-2 border-[#313840] mb-12 bg-white shadow-lg">
                 <div class="bg-[#1f5da0] text-white text-center py-5 px-6 text-[1.4rem] md:text-[1.6rem] font-bold leading-tight">
                     Here's What You Get Inside The AI Powered PDF Income Blueprint™
                 </div>
@@ -753,86 +957,85 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
                 <div class="p-6 md:p-10 text-[1.05rem] leading-[1.65]">
                     <ul class="space-y-7">
                         <li class="flex items-start">
-                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
                             <span>The "7-Minute Pain Audit" that shows you exactly what desperate Nigerians will pay for THIS WEEK... before you create anything</span>
                         </li>
                         <li class="flex items-start">
-                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
                             <span>Why 90% of people who "use AI to make money" never sell a single thing... and the one-page fix that puts you in the 10%</span>
                         </li>
                         <li class="flex items-start">
-                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
                             <span>The exact prompt structure that makes AI write like a human who understands Nigerian pain... (get this wrong and your PDF dies)</span>
                         </li>
                         <li class="flex items-start">
-                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
                             <span>The "7-Day Escape Plan" packaging trick that makes a 20-page PDF feel worth 10x its price</span>
                         </li>
                         <li class="flex items-start">
-                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
                             <span>How to find hungry buyers inside Facebook groups you already belong to... without spamming anybody</span>
                         </li>
                         <li class="flex items-start">
-                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
                             <span>The ₦5000 ad test that tells you in 48 hours whether your PDF will sell... before you spend serious money</span>
                         </li>
                         <li class="flex items-start">
-                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
                             <span>The AI micro-drama script that turns 30 seconds of attention into orders while you sleep</span>
                         </li>
                         <li class="flex items-start">
-                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
                             <span>The pricing mistake that kills most Nigerian PDF sellers... and the "sweet spot" price that makes buyers say yes instantly</span>
                         </li>
-                        
                     </ul>
                 </div>
             </div>
 
             <!-- BONUSES -->
-<div class="w-full">
-    <div class="bg-[#eb7d21] text-white text-center py-4 px-6 text-[1.4rem] md:text-[1.5rem] font-bold tracking-wide uppercase mb-10">
-        EXCLUSIVE BONUSES INCLUDED
-    </div>
+            <div class="w-full">
+                <div class="bg-[#eb7d21] text-white text-center py-4 px-6 text-[1.4rem] md:text-[1.5rem] font-bold tracking-wide uppercase mb-10">
+                    EXCLUSIVE BONUSES INCLUDED
+                </div>
 
-    <div class="text-[1.05rem] leading-[1.65]">
-        <ul class="space-y-8 pl-4 pr-2">
-            <li class="flex items-start">
-                <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                <span><strong class="font-bold text-black">BONUS #1: The 7-Minute Pain Audit Swipe File</strong> — 50 pre-researched, desperate Nigerian pains already audited. <strong>Pick one tonight.</strong> No guessing, no overwhelm.</span>
-            </li>
-            <li class="flex items-start">
-                <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                <span><strong class="font-bold text-black">BONUS #2: 30 Copy-and-Paste AI Prompts</strong> — word-for-word prompts tested by students. <strong>Copy, paste, and follow the output</strong>... skipping months of trial and error.</span>
-            </li>
-            <li class="flex items-start">
-                <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                <span><strong class="font-bold text-black">BONUS #3: The AI Micro-Drama Seller</strong> — emotional 30-second scripts that stop the scroll and push viewers straight to your PDF... built for <strong>fast launch sales</strong>.</span>
-            </li>
-            <li class="flex items-start">
-                <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                <span><strong class="font-bold text-black">BONUS #4: Facebook Ads That Convert Playbook</strong> — how to structure creatives, hooks, and lean budgets so strangers click and buy <strong>without burning cash</strong>.</span>
-            </li>
-            <li class="flex items-start">
-                <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                <span><strong class="font-bold text-black">BONUS #5: High-Converting AI Sales Page System</strong> — step-by-step prompts and structure to turn cold traffic into <strong>repeat buyers</strong> on mobile.</span>
-            </li>
-            <li class="flex items-start">
-                <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                <span><strong class="font-bold text-black">BONUS #6: Selar Conversion Setup Guide</strong> — how to configure your Selar page, pricing anchors, proof blocks, and instant delivery for <strong>maximum checkout conversions</strong>.</span>
-            </li>
-            <li class="flex items-start">
-                <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                <span><strong class="font-bold text-black">BONUS #7: Private Community Access</strong> — connect with other buyers walking the same road. <strong>Share wins. Get feedback</strong> on your PDFs and hooks before you launch... never feel alone in this again.</span>
-            </li>
-        </ul>
-    </div>
-</div>
+                <div class="text-[1.05rem] leading-[1.65]">
+                    <ul class="space-y-8 pl-4 pr-2">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span><strong class="font-bold text-black">BONUS #1: The 7-Minute Pain Audit Swipe File</strong> — 50 pre-researched, desperate Nigerian pains already audited. <strong>Pick one tonight.</strong> No guessing, no overwhelm.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span><strong class="font-bold text-black">BONUS #2: 30 Copy-and-Paste AI Prompts</strong> — word-for-word prompts tested by students. <strong>Copy, paste, and follow the output</strong>... skipping months of trial and error.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span><strong class="font-bold text-black">BONUS #3: The AI Micro-Drama Seller</strong> — emotional 30-second scripts that stop the scroll and push viewers straight to your PDF... built for <strong>fast launch sales</strong>.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span><strong class="font-bold text-black">BONUS #4: Facebook Ads That Convert Playbook</strong> — how to structure creatives, hooks, and lean budgets so strangers click and buy <strong>without burning cash</strong>.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span><strong class="font-bold text-black">BONUS #5: High-Converting AI Sales Page System</strong> — step-by-step prompts and structure to turn cold traffic into <strong>repeat buyers</strong> on mobile.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span><strong class="font-bold text-black">BONUS #6: Selar Conversion Setup Guide</strong> — how to configure your Selar page, pricing anchors, proof blocks, and instant delivery for <strong>maximum checkout conversions</strong>.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span><strong class="font-bold text-black">BONUS #7: Private Community Access</strong> — connect with other buyers walking the same road. <strong>Share wins. Get feedback</strong> on your PDFs and hooks before you launch... never feel alone in this again.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- SOCIAL PROOF SECTION -->
-    <section class="font-sans text-gray-800 antialiased w-full flex flex-col items-center screen-tint py-12 px-5">
+    <section class="lazy-section text-gray-800 w-full flex flex-col items-center screen-tint py-12 px-5">
         <div class="max-w-[850px] w-full">
 
             <div class="bg-[#1f5da0] text-white text-center py-4 px-6 text-[1.4rem] md:text-[1.5rem] font-bold tracking-wide uppercase mb-10">
@@ -841,29 +1044,29 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
                 <div>
-                    <img src="https://i.postimg.cc/yNzH21DN/test1.jpg" alt="Student testimonial 1" class="w-full rounded shadow-lg border border-gray-200">
+                    <img src="https://i.postimg.cc/yNzH21DN/test1.jpg" alt="Student testimonial 1" loading="lazy" decoding="async" class="w-full rounded shadow-lg border border-gray-200">
                 </div>
                 <div>
-                    <img src="https://i.postimg.cc/fbhN1zVy/test-4.jpg" alt="Student testimonial 2" class="w-full rounded shadow-lg border border-gray-200">
+                    <img src="https://i.postimg.cc/fbhN1zVy/test-4.jpg" alt="Student testimonial 2" loading="lazy" decoding="async" class="w-full rounded shadow-lg border border-gray-200">
                 </div>
                 <div>
-                    <img src="https://i.postimg.cc/cJNSPxv6/test-3.jpg" alt="Student testimonial 3" class="w-full rounded shadow-lg border border-gray-200">
+                    <img src="https://i.postimg.cc/cJNSPxv6/test-3.jpg" alt="Student testimonial 3" loading="lazy" decoding="async" class="w-full rounded shadow-lg border border-gray-200">
                 </div>
                 <div>
-                    <img src="https://i.postimg.cc/W4PvxNd3/test-2.jpg" alt="Student testimonial 4" class="w-full rounded shadow-lg border border-gray-200">
+                    <img src="https://i.postimg.cc/W4PvxNd3/test-2.jpg" alt="Student testimonial 4" loading="lazy" decoding="async" class="w-full rounded shadow-lg border border-gray-200">
                 </div>
             </div>
 
             <div class="flex justify-center my-8">
                 <div>
-                    <img src="https://i.postimg.cc/43TgjfYY/test-5.jpg" alt="Student testimonial 5" class="max-w-full rounded shadow-lg border border-gray-200">
+                    <img src="https://i.postimg.cc/43TgjfYY/test-5.jpg" alt="Student testimonial 5" loading="lazy" decoding="async" class="max-w-full rounded shadow-lg border border-gray-200">
                 </div>
             </div>
         </div>
     </section>
 
     <!-- GUARANTEE + PRICING SECTION -->
-    <section class="font-sans text-gray-800 antialiased w-full flex flex-col items-center bg-white py-12 px-5">
+    <section class="lazy-section text-gray-800 w-full flex flex-col items-center bg-white py-12 px-5">
         <div class="max-w-[850px] w-full">
 
             <!-- GUARANTEE -->
@@ -892,81 +1095,80 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
                 </div>
             </div>
 
-           <!-- PRICING BOX -->
-<div class="bg-white border-[2px] border-[#313840] p-8 md:p-10 shadow-lg">
-    <div class="text-center mb-8">
-        <p class="text-[1.05rem] leading-[1.8] mb-2">So let's add this up.</p>
-        <p class="text-[1.05rem] leading-[1.8]">
-            The Blueprint is easily worth <span class="line-through text-gray-400">₦25,000</span>.
-            The 7-Minute Pain Audit Swipe File... <span class="line-through text-gray-400">₦15,000</span>.
-            30 Copy-and-Paste AI Prompts... <span class="line-through text-gray-400">₦5,000</span>.
-            The AI Micro-Drama Seller... <span class="line-through text-gray-400">₦6,500</span>.
-            Facebook Ads That Convert Playbook... <span class="line-through text-gray-400">₦10,000</span>.
-            High-Converting AI Sales Page System... <span class="line-through text-gray-400">₦9,500</span>.
-            Selar Conversion Setup Guide... <span class="line-through text-gray-400">₦10,000</span>.
-        </p>
+            <!-- PRICING BOX -->
+            <div class="bg-white border-2 border-[#313840] p-8 md:p-10 shadow-lg">
+                <div class="text-center mb-8">
+                    <p class="text-[1.05rem] leading-[1.8] mb-2">So let's add this up.</p>
+                    <p class="text-[1.05rem] leading-[1.8]">
+                        The Blueprint is easily worth <span class="line-through text-gray-400">₦25,000</span>.
+                        The 7-Minute Pain Audit Swipe File... <span class="line-through text-gray-400">₦15,000</span>.
+                        30 Copy-and-Paste AI Prompts... <span class="line-through text-gray-400">₦5,000</span>.
+                        The AI Micro-Drama Seller... <span class="line-through text-gray-400">₦6,500</span>.
+                        Facebook Ads That Convert Playbook... <span class="line-through text-gray-400">₦10,000</span>.
+                        High-Converting AI Sales Page System... <span class="line-through text-gray-400">₦9,500</span>.
+                        Selar Conversion Setup Guide... <span class="line-through text-gray-400">₦10,000</span>.
+                    </p>
 
-        <div class="border-t-2 border-dashed border-gray-300 my-6"></div>
+                    <div class="border-t-2 border-dashed border-gray-300 my-6"></div>
 
-        <p class="text-[1.05rem] leading-[1.8] font-bold text-black text-xl">That's a total value of ₦81,000.</p>
-        <p class="text-[1.05rem] leading-[1.8] mt-4 text-gray-600">You're not paying ₦81,000. You're not paying ₦62,500. You're not even paying ₦25,000.</p>
-        <p class="text-[1.05rem] leading-[1.8] mt-2">Today, because this is a limited launch... you get everything for just:</p>
-        <p class="text-[2.5rem] md:text-[3.5rem] font-extrabold text-[#cc0000] my-4 font-serif">₦3,500</p>
-        <p class="text-[1.05rem] leading-[1.8] text-gray-600">That's less than one weekend of "turn up." And unlike that weekend... <strong>this pays you back.</strong></p>
-    </div>
+                    <p class="text-[1.05rem] leading-[1.8] font-bold text-black text-xl">That's a total value of ₦81,000.</p>
+                    <p class="text-[1.05rem] leading-[1.8] mt-4 text-gray-600">You're not paying ₦81,000. You're not paying ₦62,500. You're not even paying ₦25,000.</p>
+                    <p class="text-[1.05rem] leading-[1.8] mt-2">Today, because this is a limited launch... you get everything for just:</p>
+                    <p class="text-[2.5rem] md:text-[3.5rem] font-extrabold text-[#cc0000] my-4 font-serif">₦3,500</p>
+                    <p class="text-[1.05rem] leading-[1.8] text-gray-600">That's less than one weekend of "turn up." And unlike that weekend... <strong>this pays you back.</strong></p>
+                </div>
 
-    <div class="border-[2px] border-dashed border-[#d19e66] p-6 md:p-8 mb-8 bg-[#fefbf3]">
-        <h3 class="font-bold text-black text-xl mb-4 text-center">Final Recap</h3>
-        <ul class="space-y-3">
-            <li class="flex items-center">
-                <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-                <span>The AI Powered PDF Income Blueprint <span class="text-gray-400">(₦25,000 Value)</span></span>
-            </li>
-            <li class="flex items-center">
-    <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-    <span>The 7-Minute Pain Audit Swipe File <span class="text-gray-400">(₦15,000 Value)</span></span>
-</li>
-<li class="flex items-center">
-    <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-    <span>30 Copy-and-Paste AI Prompts <span class="text-gray-400">(₦5,000 Value)</span></span>
-</li>
-<li class="flex items-center">
-    <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-    <span>The AI Micro-Drama Seller <span class="text-gray-400">(₦6,500 Value)</span></span>
-</li>
-<li class="flex items-center">
-    <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-    <span>Facebook Ads That Convert Playbook <span class="text-gray-400">(₦10,000 Value)</span></span>
-</li>
-<li class="flex items-center">
-    <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-    <span>High-Converting AI Sales Page System <span class="text-gray-400">(₦9,500 Value)</span></span>
-</li>
-<li class="flex items-center">
-    <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-    <span>Selar Conversion Setup Guide <span class="text-gray-400">(₦10,000 Value)</span></span>
-</li>
-            <li class="flex items-center">
-                <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-                <span>30-Day "First Sale Or Full Refund" Guarantee <span class="text-gray-400">(Priceless)</span></span>
-            </li>
-        </ul>
-        <div class="border-t-2 border-dashed border-gray-300 my-5"></div>
-        <p class="text-center font-bold text-black text-xl">Total Value: <span class="line-through text-gray-400">₦81,000</span></p>
-        <p class="text-center mt-2 font-bold text-[#cc0000] text-3xl font-serif">Your Investment Today: ₦3,500</p>
-    </div>
+                <div class="border-2 border-dashed border-[#d19e66] p-6 md:p-8 mb-8 bg-[#fefbf3]">
+                    <h3 class="font-bold text-black text-xl mb-4 text-center">Final Recap</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            <span>The AI Powered PDF Income Blueprint <span class="text-gray-400">(₦25,000 Value)</span></span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            <span>The 7-Minute Pain Audit Swipe File <span class="text-gray-400">(₦15,000 Value)</span></span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            <span>30 Copy-and-Paste AI Prompts <span class="text-gray-400">(₦5,000 Value)</span></span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            <span>The AI Micro-Drama Seller <span class="text-gray-400">(₦6,500 Value)</span></span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            <span>Facebook Ads That Convert Playbook <span class="text-gray-400">(₦10,000 Value)</span></span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            <span>High-Converting AI Sales Page System <span class="text-gray-400">(₦9,500 Value)</span></span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            <span>Selar Conversion Setup Guide <span class="text-gray-400">(₦10,000 Value)</span></span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            <span>30-Day "First Sale Or Full Refund" Guarantee <span class="text-gray-400">(Priceless)</span></span>
+                        </li>
+                    </ul>
+                    <div class="border-t-2 border-dashed border-gray-300 my-5"></div>
+                    <p class="text-center font-bold text-black text-xl">Total Value: <span class="line-through text-gray-400">₦81,000</span></p>
+                    <p class="text-center mt-2 font-bold text-[#cc0000] text-3xl font-serif">Your Investment Today: ₦3,500</p>
+                </div>
 
-    <p class="text-center mb-6 text-[#cc0000] font-bold text-lg">
-        This launch price and the bonuses disappear when the timer hits zero.
-    </p>
+                <p class="text-center mb-6 text-[#cc0000] font-bold text-lg">
+                    This launch price and the bonuses disappear when the timer hits zero.
+                </p>
 
-    <div class="flex justify-center w-full my-8">
-        <button onclick="window.location.href='https://selar.com/d04f73652s'"
-            class="bg-[#f28500] hover:bg-[#d97700] text-white font-bold py-5 px-8 md:px-12 rounded shadow-[0_5px_0_#c76d00] text-lg md:text-xl transition-transform active:translate-y-[5px] active:shadow-none text-center w-full max-w-[650px]">
-            YES, GIVE ME THE BLUEPRINT.
-        </button>
-    </div>
-</div>
+                <div class="flex justify-center w-full my-8">
+                    <a href="https://selar.com/d04f73652s" class="cta-btn">
+                        YES, GIVE ME THE BLUEPRINT.
+                    </a>
+                </div>
+            </div>
 
             <!-- CLOSING SECTION -->
             <div class="bg-white p-8 md:p-10 mt-10">
@@ -1029,14 +1231,16 @@ src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1"
                 </div>
 
                 <div class="flex justify-center w-full my-10">
-                    <button onclick="window.location.href='https://selar.com/d04f73652s'"
-                        class="bg-[#f28500] hover:bg-[#d97700] text-white font-bold py-5 px-8 md:px-12 rounded shadow-[0_5px_0_#c76d00] text-lg md:text-xl transition-transform active:translate-y-[5px] active:shadow-none text-center w-full max-w-[650px]">
+                    <a href="https://selar.com/d04f73652s" class="cta-btn">
                         YES, GIVE ME THE BLUEPRINT.
-                    </button>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
+    <noscript>
+        <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1715579900271103&ev=PageView&noscript=1" alt="">
+    </noscript>
 </body>
 </html>
